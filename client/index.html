@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NUET Prep</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div><span class="eyebrow">SMART PRACTICE</span><h1>Prepare with purpose.</h1><p>Focused NUET questions, clear explanations, and steady progress.</p></div>
+      <div class="hero-mark">NP</div>
+    </header>
+    <section class="filters">
+      <input id="search" placeholder="Search questions">
+      <input id="topic" placeholder="Topic">
+      <select id="difficulty"><option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option></select>
+      <button id="filterButton">Find questions</button>
+    </section>
+    <p id="message"></p>
+    <section id="questions"></section>
+    <section class="editor">
+      <h2>Add a practice question</h2>
+      <form id="questionForm">
+        <input name="question" placeholder="Question" required>
+        <input name="topic" placeholder="Topic" required>
+        <select name="difficulty" required><option value="">Difficulty</option><option>easy</option><option>medium</option><option>hard</option></select>
+        <input name="options" placeholder="Four options separated by |" required>
+        <input name="correctAnswer" type="number" min="0" max="3" placeholder="Correct option index" required>
+        <button>Add question</button>
+      </form>
+    </section>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
