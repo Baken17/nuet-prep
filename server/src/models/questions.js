@@ -1,9 +1,9 @@
 const questions=[
-    {id:1,question:"Solve the equation 2x+6=14",topic:"Algebra",difficulty:"easy"},
-    {id:2,question:"FInd the roots of the equation x^2-5x+6=0", topic:"Algebra",difficulty:"medium"},
-    {id:3,question:"Find the area of a circle with radius 3",topic:"Geometry",difficulty:"easy"},
-    {id:4,question:"Two dice are rolled. What is the probability that the sum is 7?",topic:"Probability",difficulty:"medium"},
-    {id:5,question:"Which statement must be true if the argument is valid?",topic:"Critical Thinking",difficulty:"hard"},
+    {id:1,question:"Solve the equation 2x+6=14",topic:"Algebra",difficulty:"easy",options:["2","4","6","8"],correctAnswer:1},
+    {id:2,question:"Find the roots of the equation x^2-5x+6=0",topic:"Algebra",difficulty:"medium",options:["1 and 6","2 and 3","-2 and -3","0 and 5"],correctAnswer:1},
+    {id:3,question:"Find the area of a circle with radius 3",topic:"Geometry",difficulty:"easy",options:["3π","6π","9π","12π"],correctAnswer:2},
+    {id:4,question:"Two dice are rolled. What is the probability that the sum is 7?",topic:"Probability",difficulty:"medium",options:["1/12","1/9","1/6","1/4"],correctAnswer:2},
+    {id:5,question:"Which statement must be true if the argument is valid?",topic:"Critical Thinking",difficulty:"hard",options:["The conclusion is always true","All premises are true","If the premises are true, the conclusion is true","The conclusion is false"],correctAnswer:2},
 ];
 export function findAll({search,topic,difficulty}={}){
     let result=questions;

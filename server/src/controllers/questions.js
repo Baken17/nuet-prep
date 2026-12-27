@@ -8,6 +8,9 @@ export function listQuestions(req,res){
             return res.status(400).json({message:"Filter must be strings"});
         }
     }
+        if (difficulty && !DIFFICULTIES.includes(difficulty)) {
+        return res.status(400).json({ message: "Invalid difficulty" });
+    } 
     res.json({data:findAll({search,topic,difficulty})});
     }
     export function getQuestion(req,res){
