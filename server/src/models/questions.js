@@ -22,3 +22,69 @@ export function findAll({search,topic,difficulty}={}){
 export function findById(id){
     return questions.find((item)=>item.id===id)?? null;
 }
+
+let nextId = 1;
+
+for (const item of questions) {
+    if (item.id >= nextId) {
+        nextId = item.id + 1;
+    }
+}
+
+export function createQuestion(data) {
+    const question = {
+        id: nextId,
+        question: data.question,
+        topic: data.topic,
+        difficulty: data.difficulty,
+        options: data.options,
+        correctAnswer: data.correctAnswer
+    };
+
+    nextId++;
+    questions.push(question);
+
+    return question;
+}
+
+export function updateQuestion(id, changes) {
+    const question = findById(id);
+
+    if (!question) {
+        return null;
+    }
+
+    if (changes.question !== undefined) {
+        question.question = changes.question;
+    }
+
+    if (changes.topic !== undefined) {
+        question.topic = changes.topic;
+    }
+
+    if (changes.difficulty !== undefined) {
+        question.difficulty = changes.difficulty;
+    }
+
+    if (changes.options !== undefined) {
+        question.options = changes.options;
+    }
+
+    if (changes.correctAnswer !== undefined) {
+        question.correctAnswer = changes.correctAnswer;
+    }
+
+    return question;
+}
+
+export function deleteQuestion(id) {
+    const index = questions.findIndex((item) => item.id === id);
+
+    if (index === -1) {
+        return false;
+    }
+
+    questions.splice(index, 1);
+
+    return true;
+}
